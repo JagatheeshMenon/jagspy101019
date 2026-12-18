@@ -63,7 +63,7 @@ export const expertise = {
 // Interactive technology ecosystem video, shown beside the career card under the hero.
 export const ecosystem = {
  video: {
-  src: '/assets/videos/Video_self.mp4',
+  src: '/assets/videos/myskillset.mp4',
   label: 'Interactive technology ecosystem video'
  }
 };
