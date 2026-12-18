@@ -2,7 +2,7 @@
 
 import {useEffect,useState} from 'react';
 import type { CSSProperties } from 'react';
-import { diagrams } from './architecture';
+import { diagrams } from '../../content/architecture';
 
 export default function ArchitectureDiagram({projectId}:{projectId:string}){
  const flows=diagrams[projectId];

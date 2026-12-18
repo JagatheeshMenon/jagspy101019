@@ -1,43 +1,35 @@
-'use client';
+// Home page: composes the site from sections. To change content, edit app/content/*.
+// To add a new section, create it in app/components/sections/ and add it below.
+import {CaseStudyProvider} from './components/case-study/CaseStudyProvider';
+import RevealObserver from './components/ui/RevealObserver';
+import SiteHeader from './components/layout/SiteHeader';
+import SiteFooter from './components/layout/SiteFooter';
+import Hero from './components/sections/Hero';
+import CareerAtAGlance from './components/sections/CareerAtAGlance';
+import CareerJourney from './components/sections/CareerJourney';
+import Expertise from './components/sections/Expertise';
+import TechnologyEcosystem from './components/sections/TechnologyEcosystem';
+import SelectedWork from './components/sections/SelectedWork';
+import Education from './components/sections/Education';
+import Contact from './components/sections/Contact';
 
-import { useEffect, useRef, useState } from 'react';
-import { capabilities, experience, projects, credentials } from './data';
-import PlatformFlow from './PlatformFlow';
-import ArchitectureDiagram from './ArchitectureDiagram';
-const filters = ['All','Digital engineering','Cloud & integration','Applied AI'];
-const links = [['About','about'],['Journey','journey'],['Selected work','work'],['Innovation lab','lab'],['Credentials','education'],['Contact','contact']];
 export default function Home(){
- const [menu,setMenu]=useState(false);
- const [filter,setFilter]=useState('All');
- const [selected,setSelected]=useState<typeof projects[number]|null>(null);
- const [openCareer,setOpenCareer]=useState(3);
- const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{ if(selected&&!dialog.current?.open) dialog.current?.showModal(); else if(!selected&&dialog.current?.open)dialog.current.close(); },[selected]);
- useEffect(()=>{
-  const items=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('visible'));return;}
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
-  items.forEach(x=>observer.observe(x));return()=>observer.disconnect();
- },[]);
- return <>
- <a className="skip" href="#main">Skip to content</a>
- <header className="header"><a className="wordmark" href="#home" aria-label="SHRADYASH home"><span className="brand-text">SHRADYASH</span><img className="header-logo" src="/spy-monogram.webp" width="42" height="42" alt=""/></a><nav aria-label="Main navigation" className={menu?'nav open':'nav'}>{links.map(([name,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{name}</a>)}</nav><button className="menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button><a className="header-contact" href="#contact">Get in touch</a></header>
- <main id="main">
- <section className="hero" id="home">
-  <div className="hero-watermark" aria-hidden="true">SHRADYASH</div>
-  <div className="hero-glow" aria-hidden="true"/>
-  <figure className="hero-portrait"><div className="hero-photo"><img src="/jagatheesh-aws-summit.webp" width="767" height="1024" alt="Jagatheesh Janardhanan at AWS Summit London" fetchPriority="high"/></div><figcaption>AWS Summit · London</figcaption></figure>
-  <div className="hero-content"><div className="hero-name"><span className="name-line"/>JAGATHEESH JANARDHANAN</div><h1>Architecting today.<br/>Engineering<br/><em>tomorrow.</em></h1><p className="hero-subtitle">Digital engineering <span>·</span> Cloud transformation <span>·</span> Applied AI</p><p className="hero-desc">23+ years turning complex business challenges into thoughtful technology solutions.</p><div className="hero-actions"><a className="primary" href="#work">Explore my work</a><a className="secondary" href="#journey">My journey</a></div><div className="location"><span/>London, United Kingdom</div></div>
-  <div className="hero-bottom"><span>STRATEGY. ARCHITECTURE. DELIVERY.</span><a href="#about" className="scroll-link">Scroll to explore <span>↓</span></a></div>
- </section>
- <section className="section intro reveal" id="about"><div><div className="section-kicker">About me</div><h2>Technology with <em>purpose.</em></h2><p className="lead">I connect business strategy with the realities of engineering, helping organisations evolve their digital platforms, cloud architecture and technology delivery.</p><p className="muted">From software development to enterprise architecture and programme leadership, my journey has been shaped by curiosity, practical problem-solving and a belief that technology should make a meaningful difference.</p><div className="stats"><div><strong>23+</strong><span>Years in technology</span></div><div><strong>4</strong><span>Career chapters</span></div><div><strong>UK</strong><span>Based in London</span></div></div></div></section>
- <section className="section journey reveal" id="journey"><div className="section-kicker">Career journey</div><h2>Built through <em>experience.</em></h2><div className="timeline">{experience.map((item,i)=><div className={'timeline-item '+(openCareer===i?'active':'')} key={item.company}><button aria-expanded={openCareer===i} aria-controls={'career-'+i} onClick={()=>setOpenCareer(openCareer===i?-1:i)}><span className="period">{item.period}</span><span className="company">{item.company}<small>{item.role}</small></span><span className="expand">{openCareer===i?'−':'+'}</span></button><div className="timeline-detail" id={'career-'+i} hidden={openCareer!==i}>{item.detail}</div></div>)}</div></section>
- <section className="section skills reveal" id="expertise"><div className="section-kicker">Expertise</div><h2>Connected <em>capabilities.</em></h2><div className="cap-grid">{capabilities.map((c,i)=><article key={c.title} className={'cap cap-'+i}><div className="cap-symbol" aria-hidden="true">{['⌘','◈','✳','◎'][i]}</div><h3>{c.title}</h3><p>{c.description}</p><div className="tags">{c.tools.map(t=><span key={t}>{t}</span>)}</div></article>)}</div></section>
- <section className="section works reveal" id="work"><div className="section-kicker">Selected work</div><h2>From challenge <em>to solution.</em></h2><div className="filter" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?'chosen':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="project-grid">{projects.filter(p=>filter==='All'||p.category===filter).map(p=><button className="project" onClick={()=>setSelected(p)} key={p.id}><div className={'project-art '+p.id}>{(p.id==="digital"||p.id==="vaccine"||p.id==="order"||p.id==="rag")?<img className="pf-cover" src={p.id==="digital"?"/platform.webp":"/"+p.id+".webp"} alt=""/>:<div className="art-inner"><span/><span/><span/><span/></div>}<div className="project-type">{p.type}</div></div><div className="project-copy"><span className="project-cat">{p.category}</span><h3>{p.title}</h3><p>{p.summary}</p><span className="case-link">Explore case study <b>↗</b></span></div></button>)}</div></section>
- <section className="section lab reveal" id="lab"><div className="lab-visual"><div className="lab-logo" aria-hidden="true"><div className="logo-crop"/></div></div><div className="lab-copy"><div className="section-kicker">SHRADYASH / Innovation lab</div><h2>Curiosity, <em>in practice.</em></h2><p className="lead">A space for personal engineering experiments in AI, intelligent workflows and connected technology.</p><div className="lab-projects">{projects.filter(p=>p.category==='Applied AI').map(p=><button key={p.id} onClick={()=>setSelected(p)}><span>{p.title}<small>{p.type}</small></span><span>↗</span></button>)}</div></div></section>
- <section className="section education reveal" id="education"><div className="section-kicker">Education & credentials</div><h2>Always <em>evolving.</em></h2><div className="education-feature"><span className="edu-label">Academic studies</span><h3>Master's studies in Computer Science</h3><p>Ongoing postgraduate studies alongside professional development in applied AI and modern software engineering.</p></div><h3 className="credential-heading">Selected professional credentials</h3><div className="credential-grid">{credentials.map(c=><article key={c.name} className="credential"><div className="credential-meta"><span>{c.issuer}</span>{c.date&&<time>{c.date}</time>}</div><h4>{c.name}</h4></article>)}</div><a className="credential-profile" href="https://www.linkedin.com/in/jagatheeshj" target="_blank" rel="noopener noreferrer">View credentials on LinkedIn</a></section>
- <section className="section contact reveal" id="contact"><div className="section-kicker">Contact</div><h2>Let's build<br/><em>what comes next.</em></h2><p>Open to conversations about digital engineering, architecture, cloud transformation and applied AI.</p><div className="contact-actions"><a className="primary" href="mailto:jagatheeshmenon@gmail.com">Send me an email</a><a className="secondary" href="https://www.linkedin.com/in/jagatheeshj" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div><a className="email-link" href="mailto:jagatheeshmenon@gmail.com">jagatheeshmenon@gmail.com</a></section>
- </main><footer><div><a className="footer-brand" href="#home">SHRADYASH</a><p>Inspired by family. Driven by purpose.</p></div><span>© {new Date().getFullYear()} Jagatheesh Janardhanan</span><a href="#home">Back to top ↑</a></footer>
- <dialog ref={dialog} className="case-dialog" onClose={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}>{selected&&<div className="dialog-inner"><button className="close" onClick={()=>setSelected(null)} aria-label="Close case study">×</button><div className="section-kicker">{selected.type} / {selected.category}</div><h2>{selected.title}</h2><p className="lead">{selected.summary}</p>{(selected.id==="digital"||selected.id==="vaccine"||selected.id==="order"||selected.id==="rag")?<PlatformFlow key={selected.id} project={selected.id}/>:<ArchitectureDiagram key={selected.id} projectId={selected.id}/>}<h3>Challenge</h3><p>{selected.challenge}</p><h3>Approach</h3><p>{selected.approach}</p><h3>Technology</h3><div className="tags">{selected.stack.map(t=><span key={t}>{t}</span>)}</div></div>}</dialog>
- </>;
+ return <CaseStudyProvider>
+  <a className="skip" href="#main">Skip to content</a>
+  <SiteHeader/>
+  <main id="main">
+   <Hero/>
+   <div className="glance-row reveal">
+    <CareerAtAGlance/>
+    <TechnologyEcosystem/>
+   </div>
+   <SelectedWork/>
+   <CareerJourney/>
+   <Expertise/>
+   <Education/>
+   <Contact/>
+  </main>
+  <SiteFooter/>
+  <RevealObserver/>
+ </CaseStudyProvider>;
 }
