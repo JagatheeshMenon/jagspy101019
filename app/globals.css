@@ -102,3 +102,25 @@ html{scroll-padding-top:105px}
 @media(max-width:900px){.header{height:84px}.wordmark .brand-text{font-size:.79rem}.header-logo{width:34px;height:34px}.hero{min-height:calc(100svh - 84px);padding:60px 5vw 100px;column-gap:24px}.hero-content h1{font-size:clamp(2.6rem,5.4vw,4.5rem)}}
 @media(max-width:760px){.header{height:80px}.menu{display:block;background:transparent;border:1px solid var(--line);padding:8px 12px;color:var(--gold-soft)}.nav{display:none;position:absolute;top:80px;left:0;right:0;background:#081323;border-bottom:1px solid var(--line);padding:20px 5vw;flex-direction:column;gap:19px}.nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;padding:55px 5vw 100px;gap:34px}.hero-content{grid-column:1;grid-row:1}.hero-content h1{font-size:clamp(2.9rem,10.5vw,5rem)}.hero-portrait{grid-column:1;grid-row:2;justify-self:center;width:min(100%,430px)}.intro>div{margin:0}.hero-bottom{left:5vw;right:5vw}}
 @media(prefers-reduced-motion:reduce){.hero-portrait{animation:none}}
+
+/* Institution logo in the education feature */
+.edu-logo{display:block;height:56px;width:auto;max-width:100%;margin:16px 0 4px 0;padding:0}
+
+/* Career at a glance and ecosystem video, side by side under the hero */
+@property --glance-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes glance-spin{to{--glance-angle:360deg}}
+@keyframes glance-shimmer{to{background-position:300% 50%}}
+.glance-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;max-width:1600px;margin:0 auto;padding:0 6vw 40px}
+.glance-card{position:relative;isolation:isolate;display:flex;flex-direction:column;background:#0b1729;border-radius:16px;padding:28px}
+.glance-card::before{content:'';position:absolute;inset:0;border-radius:16px;padding:2px;background:conic-gradient(from var(--glance-angle),#4f8cff,#d4af37,#2dd4bf,#a855f7,#4f8cff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:glance-spin 6s linear infinite}
+.glance-label{color:var(--gold-soft);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.glance-stat{border:1px solid #2a3a50;border-radius:12px;padding:18px 20px;background:#0b1729}
+.glance-stat strong{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(90deg,#7dd3fc,#d4af37,#2dd4bf,#a855f7,#7dd3fc);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glance-shimmer 5s linear infinite}
+.glance-stat-label{display:block;color:var(--muted);margin-top:8px;font-size:.92rem}
+.glance-employers{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:auto;padding-top:20px;font-size:1.05rem}
+.ecosystem-card{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid #304760;background:#000;min-height:100%}
+.ecosystem-video{display:block;width:100%;height:100%;min-height:280px;object-fit:cover;background:#000}
+@media(max-width:900px){.glance-row{grid-template-columns:1fr;padding:0 5vw 30px}.ecosystem-video{min-height:0;height:auto;aspect-ratio:16/9}}
+@media(max-width:600px){.glance-card{padding:20px}.glance-grid{grid-template-columns:1fr}.glance-stat strong{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.glance-card::before,.glance-stat strong{animation:none}}
