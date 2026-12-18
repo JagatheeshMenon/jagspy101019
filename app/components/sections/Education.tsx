@@ -11,7 +11,6 @@ export default function Education(){
    <span className="edu-label">{feature.label}</span>
    <h3>{feature.title}</h3>
    <img className="edu-logo" src={feature.logo} alt={feature.institution+' logo'} width="324" height="88"/>
-   <p>{feature.text}</p>
   </div>
   <h3 className="credential-heading">{education.credentialsHeading}</h3>
   <div className="credential-grid">

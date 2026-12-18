@@ -82,8 +82,7 @@ export const education = {
   label: 'Academic studies',
   title: "Master's studies in Computer Science, from University of Bath, Bath",
   institution: 'University of Bath',
-  logo: '/university-of-bath.png',
-  text: 'Ongoing postgraduate studies alongside professional development in applied AI and modern software engineering.'
+  logo: '/university-of-bath.png'
  },
  credentialsHeading: 'Selected professional credentials',
  profileLink: 'View credentials on LinkedIn'
