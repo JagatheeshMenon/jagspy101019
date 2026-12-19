@@ -18,6 +18,7 @@ export const navLinks = [
 ];
 
 export const hero = {
+ greeting: '🎄 Merry Christmas & Happy New Year',
  name: 'JAGATHEESH JANARDHANAN',
  headline: {lines: ['Architecting today.', 'Engineering'], accent: 'tomorrow.'},
  subtitle: ['Digital engineering', 'Cloud transformation', 'Applied AI'],
