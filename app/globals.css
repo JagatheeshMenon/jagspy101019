@@ -61,9 +61,9 @@
 @media(max-width:750px){.architecture{padding:18px}.arch-track{grid-template-columns:1fr;padding:18px 0}.arch-stage{display:block;padding-bottom:22px}.arch-stage:last-child{padding-bottom:0}.arch-node{width:100%;min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:11px 14px}.arch-node .arch-kind{grid-column:1/-1}.arch-node strong{font-size:1rem}.arch-detail{margin:0;text-align:right}.arch-connector{height:22px;width:2px;right:auto;left:27px;top:auto;bottom:0}.arch-connector:after{right:-2px;top:auto;bottom:5px;transform:rotate(135deg)}.arch-connector.moving span{left:-2px;top:0;animation:arch-travel-vertical 1s infinite linear}.arch-info{min-height:0}.arch-heading p{font-size:.78rem}.arch-play{padding:8px 10px}}
 @keyframes arch-travel-vertical{from{transform:translateY(1px)}to{transform:translateY(15px)}}
 @media(prefers-reduced-motion:reduce){.arch-connector.moving span{animation:none!important}}
-.project-art.rag,.project-art.order,.project-art.vaccine,.project-art.digital{height:auto;aspect-ratio:1672/941;background:white}
+.project-art.rag,.project-art.order,.project-art.vaccine,.project-art.digital,.project-art.migration{height:auto;aspect-ratio:1672/941;background:white}
 .pf-cover{display:block;width:100%;height:100%}
-.rag .project-type,.order .project-type,.vaccine .project-type,.digital .project-type{display:none}
+.rag .project-type,.order .project-type,.vaccine .project-type,.digital .project-type,.migration .project-type{display:none}
 .platform{margin:24px 0 28px;padding:14px;background:#071221;border:1px solid #304760;border-radius:8px}
 .pf-controls,.pf-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pf-controls{margin-bottom:12px}.pf-controls strong{margin-right:auto;font-size:1rem}
