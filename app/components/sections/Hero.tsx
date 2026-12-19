@@ -10,6 +10,7 @@ export default function Hero(){
    <figcaption>{hero.portrait.caption}</figcaption>
   </figure>
   <div className="hero-content">
+   <p className="hero-greeting">{hero.greeting}</p>
    <div className="hero-name"><span className="name-line"/>{hero.name}</div>
    <h1>
     {hero.headline.lines.map(line=><Fragment key={line}>{line}<br/></Fragment>)}

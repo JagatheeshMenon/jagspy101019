@@ -2,6 +2,7 @@
 // To add a new section, create it in app/components/sections/ and add it below.
 import {CaseStudyProvider} from './components/case-study/CaseStudyProvider';
 import RevealObserver from './components/ui/RevealObserver';
+import {SnowProvider} from './components/effects/SnowContext';
 import SiteHeader from './components/layout/SiteHeader';
 import SiteFooter from './components/layout/SiteFooter';
 import Hero from './components/sections/Hero';
@@ -15,6 +16,7 @@ import Contact from './components/sections/Contact';
 
 export default function Home(){
  return <CaseStudyProvider>
+  <SnowProvider>
   <a className="skip" href="#main">Skip to content</a>
   <SiteHeader/>
   <main id="main">
@@ -30,6 +32,7 @@ export default function Home(){
    <Contact/>
   </main>
   <SiteFooter/>
-  <RevealObserver/>
+ <RevealObserver/>
+ </SnowProvider>
  </CaseStudyProvider>;
 }

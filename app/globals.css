@@ -124,3 +124,11 @@ html{scroll-padding-top:105px}
 @media(max-width:900px){.glance-row{grid-template-columns:1fr;padding:0 5vw 30px}.ecosystem-video{min-height:0;height:auto;aspect-ratio:16/9}}
 @media(max-width:600px){.glance-card{padding:20px}.glance-grid{grid-template-columns:1fr}.glance-stat strong{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.glance-card::before,.glance-stat strong{animation:none}}
+
+/* Falling snow: full-screen canvas under the header, and the on/off button in the header */
+.snowfall{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.snow-toggle{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid #d4af3780;border-radius:999px;color:var(--gold-soft);padding:9px 14px;font-size:.8rem;white-space:nowrap;margin-right:14px}
+.snow-toggle:hover{border-color:var(--gold-soft)}
+.snow-toggle[aria-pressed=true]{background:#e4ca8326;border-color:var(--gold-soft);color:#f8e5ab}
+.hero-greeting{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;letter-spacing:.06em;color:#ffd1c7;border:1px solid #d6453d88;background:#d6453d1f;padding:7px 14px;border-radius:999px;margin:0 0 18px}
+@media(max-width:600px){.snow-toggle{padding:9px 11px;margin-right:0}.snow-toggle-label{display:none}}
