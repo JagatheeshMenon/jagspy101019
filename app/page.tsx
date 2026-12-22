@@ -13,6 +13,8 @@ import TechnologyEcosystem from './components/sections/TechnologyEcosystem';
 import SelectedWork from './components/sections/SelectedWork';
 import Education from './components/sections/Education';
 import Contact from './components/sections/Contact';
+import PageViewTracker from './components/analytics/PageViewTracker';
+import ViewsByLocation from './components/analytics/ViewsByLocation';
 
 export default function Home(){
  return <CaseStudyProvider>
@@ -30,9 +32,11 @@ export default function Home(){
    <Expertise/>
    <Education/>
    <Contact/>
+   <ViewsByLocation/>
   </main>
   <SiteFooter/>
  <RevealObserver/>
+ <PageViewTracker/>
  </SnowProvider>
  </CaseStudyProvider>;
 }
