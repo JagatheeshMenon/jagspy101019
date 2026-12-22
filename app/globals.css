@@ -132,3 +132,25 @@ html{scroll-padding-top:105px}
 .snow-toggle[aria-pressed=true]{background:#e4ca8326;border-color:var(--gold-soft);color:#f8e5ab}
 .hero-greeting{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;letter-spacing:.06em;color:#ffd1c7;border:1px solid #d6453d88;background:#d6453d1f;padding:7px 14px;border-radius:999px;margin:0 0 18px}
 @media(max-width:600px){.snow-toggle{padding:9px 11px;margin-right:0}.snow-toggle-label{display:none}}
+
+/* Admin: page views by location */
+.page-views{border-top:1px solid var(--line)}
+.pv-summary{color:var(--muted);margin:10px 0 18px}
+.pv-summary strong{color:var(--gold-soft);font-weight:600}
+.pv-note{color:var(--muted);font-size:.9rem;margin:12px 0}
+.pv-groups{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pv-group{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.pv-group summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:16px 20px;cursor:pointer;list-style:none}
+.pv-group summary::-webkit-details-marker{display:none}
+.pv-label{font-size:1rem;font-weight:500;flex:1 1 220px}
+.pv-count{color:var(--gold-soft);font-size:.9rem}
+.pv-group summary time{color:var(--muted);font-size:.85rem}
+.pv-times{list-style:none;margin:0;padding:0 20px 16px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.pv-times time{color:#bac8d8;font-size:.9rem;font-variant-numeric:tabular-nums}
+.pv-signout{margin-top:22px}
+.pv-signout button,.admin-login button{background:transparent;border:1px solid #d4af3780;border-radius:999px;color:var(--gold-soft);padding:9px 16px;font-size:.85rem;cursor:pointer}
+.pv-signout button:hover,.admin-login button:hover{border-color:var(--gold-soft)}
+.admin-login{max-width:380px;margin:0 auto;padding:120px 24px}
+.admin-login form{display:grid;gap:12px;justify-items:start}
+.admin-login input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 13px;font-size:1rem}
+.admin-login p{color:#ffb4a8;margin:0}
